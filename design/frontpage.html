@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Day in One Picture — Sunday 6 December 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #fff; }
+  .page {
+    width: 1024px; height: 1024px; overflow: hidden;
+    padding: 10px 14px 8px 14px;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #fdfcf6; color: #141414;
+  }
+  /* ---------- masthead ---------- */
+  .mast {
+    border-bottom: 3px double #141414; padding-bottom: 4px; margin-bottom: 7px;
+    text-align: center;
+  }
+  .mast .name { font-size: 31px; font-weight: 700; letter-spacing: 2px; line-height: 1.02; }
+  .mast .dateline {
+    font-size: 12px; font-weight: 700; letter-spacing: 1px; margin-top: 2px;
+  }
+  .mast .counts { font-size: 10px; letter-spacing: 0.5px; color: #333; margin-top: 1px; }
+  .tag { display: inline-block; font-family: Arial, Helvetica, sans-serif; font-size: 7.5px;
+    font-weight: 700; letter-spacing: 0.6px; padding: 1px 4px; border-radius: 2px;
+    vertical-align: middle; margin-right: 3px; }
+  .tag.OFFICIAL { background: #1d5c2e; color: #fff; }
+  .tag.REPORTED { background: #8a6d00; color: #fff; }
+  .tag.CLAIM { background: #8c1d1d; color: #fff; }
+  .src { font-family: Arial, Helvetica, sans-serif; font-size: 8px; color: #555; }
+  /* ---------- lead ---------- */
+  .lead {
+    display: flex; gap: 10px; border: 1.5px solid #141414; padding: 7px 10px;
+    margin-bottom: 6px; background: #fff8ec; height: 166px;
+  }
+  .lead .ltext { flex: 1 1 620px; }
+  .lead .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 9px; font-weight: 700;
+    letter-spacing: 2px; color: #8c1d1d; }
+  .lead h1 { font-size: 27px; line-height: 1.06; font-weight: 700; margin: 2px 0 4px 0; }
+  .lead p { font-size: 11.5px; line-height: 1.36; }
+  .lead .src { display: block; margin-top: 4px; }
+  .lead .scene { flex: 0 0 300px; }
+  .lead .scene svg { display: block; width: 300px; height: 140px; }
+  .lead .cap { font-family: Arial, Helvetica, sans-serif; font-size: 7.5px; color: #555; text-align: center; margin-top: 2px; white-space: nowrap; }
+  /* ---------- numbered stories ---------- */
+  .numgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-bottom: 6px; }
+  .story { border-top: 1px solid #999; padding: 3px 0 2px 0; height: 59px; overflow: hidden; }
+  .story .no {
+    font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700;
+    color: #8c1d1d; margin-right: 4px;
+  }
+  .story h2 { display: inline; font-size: 12.5px; line-height: 1.15; font-weight: 700; }
+  .story .reg { font-family: Arial, Helvetica, sans-serif; font-size: 8px; font-weight: 700;
+    letter-spacing: 0.8px; color: #1d5c2e; }
+  .story p { font-size: 10px; line-height: 1.32; margin-top: 2px; }
+  .story .src { display: block; margin-top: 1px; }
+  /* ---------- map + timeline ---------- */
+  .midrow { display: flex; gap: 12px; margin-bottom: 6px; height: 141px; }
+  .mapbox { flex: 0 0 636px; border: 1px solid #999; padding: 4px 6px; background: #f4f1e6; }
+  .mapbox h3, .tlbox h3 {
+    font-family: Arial, Helvetica, sans-serif; font-size: 9px; font-weight: 700;
+    letter-spacing: 1.5px; border-bottom: 1px solid #999; padding-bottom: 2px; margin-bottom: 3px;
+  }
+  .mapbox svg { display: block; width: 624px; height: 100px; }
+  .mapnote { font-family: Arial, Helvetica, sans-serif; font-size: 7.5px; color: #555; margin-top: 1px; }
+  .tlbox { flex: 1; border: 1px solid #999; padding: 4px 7px; }
+  .tlbox .t { font-size: 10px; line-height: 1.3; margin-bottom: 4px; }
+  .tlbox .t b { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; color: #8c1d1d; }
+  /* ---------- also on ---------- */
+  .also { border-top: 2px solid #141414; padding-top: 4px; margin-bottom: 6px; }
+  .also h3 { font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; margin-bottom: 4px; }
+  .also h3 span { font-weight: 400; letter-spacing: 0.5px; color: #555; }
+  .cols { display: flex; gap: 12px; }
+  .col { flex: 1; }
+  .brief { font-size: 8.6px; line-height: 1.3; margin-bottom: 3px; }
+  .brief b.n { color: #8c1d1d; font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; }
+  .brief .rg { font-family: Arial, Helvetica, sans-serif; font-size: 7px; font-weight: 700;
+    letter-spacing: 0.4px; color: #1d5c2e; }
+  .brief .s { font-family: Arial, Helvetica, sans-serif; font-size: 7.5px; color: #555; }
+  /* ---------- footer ---------- */
+  .foot { border-top: 3px double #141414; padding-top: 4px; }
+  .foot h4 { font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; font-weight: 700;
+    letter-spacing: 1.5px; margin-bottom: 2px; }
+  .foot p { font-size: 8.5px; line-height: 1.3; }
+  .foot .end { font-family: Arial, Helvetica, sans-serif; font-size: 8px; color: #555;
+    text-align: center; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="mast">
+    <div class="name">THE DAY IN ONE PICTURE</div>
+    <div class="dateline">SUNDAY 6 DECEMBER 2026 &nbsp;·&nbsp; WORLD NEWS IN A SINGLE PAGE</div>
+    <div class="counts">46 sourced stories &nbsp;·&nbsp; 9 regions &nbsp;·&nbsp; 1 lead + 8 numbered + 37 briefs &nbsp;·&nbsp; Compiled 6 December 2026, morning UTC</div>
+  </div>
+
+  <div class="lead">
+    <div class="ltext">
+      <div class="kicker">LEAD STORY — MIDDLE EAST</div>
+      <h1>IRAN SAYS FIVE OIL TANKERS ON FIRE IN HORMUZ</h1>
+      <p><span class="tag CLAIM">CLAIM</span>Iran's Revolutionary Guard navy says five tankers were struck by explosions and major fires in the eastern Strait of Hormuz on Saturday while carrying crude illicitly, using "unauthorised routes" and transferring cargo to larger vessels with trackers off. UKMTO confirms three vessels struck in the area; the Indian tanker <i>MT Desh Viraat</i> was hit off Fujairah, all crew safe.</p>
+      <span class="src">Sources: Al Jazeera; IRNA via Sepah News; UKMTO; Times of India — 6 December 2026</span>
+    </div>
+    <div class="scene">
+      <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="300" height="150" fill="#f7d9a0"/>
+        <circle cx="252" cy="26" r="16" fill="#e8a33d"/>
+        <path d="M0 52 L70 38 L150 52 L230 40 L300 54 L300 150 L0 150 Z" fill="#8a7a5c"/>
+        <path d="M0 96 L300 96 L300 150 L0 150 Z" fill="#1f4d6b"/>
+        <path d="M0 104 L300 104 L300 150 L0 150 Z" fill="#2a5f80"/>
+        <g>
+          <rect x="28" y="104" width="72" height="14" fill="#3a3a3a"/>
+          <rect x="52" y="92" width="10" height="12" fill="#3a3a3a"/>
+          <rect x="70" y="96" width="8" height="8" fill="#3a3a3a"/>
+          <path d="M56 92 q6 -16 2 -26 q10 8 8 20 q8 -10 4 -22 q12 10 6 24 q-2 8 -12 8 q-8 0 -8 -4 Z" fill="#e8641b"/>
+          <path d="M60 66 q-4 -12 2 -18 q-2 8 4 12 q-2 -10 4 -14 q0 10 2 14 q4 -4 2 6 Z" fill="#5c5c5c" opacity="0.7"/>
+        </g>
+        <g>
+          <rect x="130" y="108" width="86" height="15" fill="#444"/>
+          <rect x="160" y="95" width="12" height="13" fill="#444"/>
+          <rect x="182" y="99" width="9" height="9" fill="#444"/>
+          <path d="M164 95 q8 -18 2 -30 q12 10 10 24 q10 -12 4 -26 q14 12 8 28 q-2 9 -14 9 q-10 0 -10 -5 Z" fill="#f06a1d"/>
+          <path d="M170 66 q-4 -12 2 -18 q-2 8 4 12 q-2 -10 4 -14 q0 10 2 14 q4 -4 2 6 Z" fill="#666" opacity="0.7"/>
+        </g>
+        <g>
+          <rect x="232" y="112" width="56" height="12" fill="#333"/>
+          <rect x="252" y="102" width="8" height="10" fill="#333"/>
+          <path d="M254 102 q5 -12 2 -20 q8 7 6 16 q6 -8 3 -16 q9 8 5 18 q-2 6 -9 6 q-7 0 -7 -4 Z" fill="#e8641b"/>
+        </g>
+        <path d="M10 128 q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#7fb3d5" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <path d="M10 140 q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#7fb3d5" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <text x="8" y="14" font-family="Arial" font-size="9" font-weight="bold" fill="#5c3a00">STRAIT OF HORMUZ — SATURDAY</text>
+      </svg>
+      <div class="cap">Illustration: tankers burning in the eastern Strait of Hormuz, Saturday.</div>
+    </div>
+  </div>
+
+  <div class="numgrid">
+    <div class="story"><span class="no">1</span><span class="reg">MIDDLE EAST</span> <span class="tag REPORTED">REPORTED</span><h2>US F-16 DOWN NEAR HORMUZ, FRIENDLY FIRE PROBED</h2>
+      <p>A US Air Force F-16 went down near the Strait of Hormuz off Oman on Friday; the pilot ejected and was picked up by an uncrewed drone boat, in good condition. Iran says the jet was mistakenly shot down by US forces; the US is investigating friendly fire.</p>
+      <span class="src">US CENTCOM; Al Jazeera; Reuters — 6 Dec 2026</span></div>
+    <div class="story"><span class="no">2</span><span class="reg">ASIA</span> <span class="tag OFFICIAL">OFFICIAL</span><h2>EIGHT HOSTAGES KILLED AS PAKISTAN ARMY ENDS MINE SIEGE</h2>
+      <p>Baloch militants stormed the Reko Diq copper-gold mine camp in Balochistan on Friday night; the army ended the siege with eight hostages killed, three of them foreigners.</p>
+      <span class="src">Pakistan Army; AP; Al Jazeera — 6 Dec 2026</span></div>
+    <div class="story"><span class="no">3</span><span class="reg">AFRICA</span> <span class="tag OFFICIAL">OFFICIAL</span><h2>GAMBIA COUNTS ITS MARBLES, RESULT DUE TODAY</h2>
+      <p>Gambians voted Saturday by dropping glass marbles into drums; President Adama Barrow seeks a third term against Ousainou Darboe. Early counts put Barrow ahead; the official result is due Sunday.</p>
+      <span class="src">The Hill; Al Jazeera; Anadolu — 6 Dec 2026</span></div>
+    <div class="story"><span class="no">4</span><span class="reg">MIDDLE EAST</span> <span class="tag REPORTED">REPORTED</span><h2>EISENKOT'S DEADLINE TO OUST NETANYAHU</h2>
+      <p>Ex-military chief Gadi Eisenkot has until 11:59pm Sunday local time to tell Israel's president he has a government; six of Bennett's MKs joined his Yashar, 27 seats level with Likud. He rejected Netanyahu's unity offer on Friday.</p>
+      <span class="src">Times of Israel; AFP; Xinhua — 6 Dec 2026</span></div>
+    <div class="story"><span class="no">5</span><span class="reg">ASIA</span> <span class="tag OFFICIAL">OFFICIAL</span><h2>TRUCK FIRE IN CHINA TUNNEL KILLS 26</h2>
+      <p>A truck tyre caught fire shortly before midnight Friday in the Jikeng tunnel, Fujian; flames spread to plastic cargo and thick smoke trapped a passenger bus behind the burning trailer. 26 killed.</p>
+      <span class="src">Xinhua; AP — 6 Dec 2026</span></div>
+    <div class="story"><span class="no">6</span><span class="reg">NORTH AMERICA</span> <span class="tag OFFICIAL">OFFICIAL</span><h2>FORT HOOD SHOOTER EXECUTED BY FIRING SQUAD</h2>
+      <p>The US Army executed former Major Nidal Hasan at Fort Hood, Texas, on 5 December — the first US military execution since 1961, and its first by firing squad since 1945.</p>
+      <span class="src">US Army; AP — 6 Dec 2026</span></div>
+    <div class="story"><span class="no">7</span><span class="reg">MARKETS</span> <span class="tag OFFICIAL">OFFICIAL</span><h2>NVIDIA DELAYS FILING AS BITCOIN SLIDES BELOW $42,000</h2>
+      <p>Nvidia delayed its quarterly SEC filing late Friday, admitting internal-control failures; S&amp;P 500 fell 1.5%, Nasdaq 2.4%. Bitcoin dipped below $42,000 early Saturday, touching ~$41,690 before recovering near $44,660.</p>
+      <span class="src">SEC filing; AP; CoinGlass — 6 Dec 2026</span></div>
+    <div class="story"><span class="no">8</span><span class="reg">EUROPE</span> <span class="tag OFFICIAL">OFFICIAL</span><h2>RUSSIA STRIKES KYIV FOR FIFTH STRAIGHT DAY</h2>
+      <p>Russian ballistic missiles struck Kyiv overnight into Saturday; at least four killed in Kyiv and Kaniv, where a strike damaged a Dnipro River dam and closed it to traffic.</p>
+      <span class="src">AP; Kyiv Post; Al Jazeera — 6 Dec 2026</span></div>
+  </div>
+
+  <div class="midrow">
+    <div class="mapbox">
+      <h3>WORLD MAP — WHERE TODAY HAPPENED</h3>
+      <svg viewBox="0 0 624 108" width="624" height="108" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="624" height="108" fill="#dce9f2"/>
+        <g fill="#c9c2a8" stroke="#8a8266" stroke-width="0.7">
+          <path d="M28 18 L78 10 L118 16 L138 30 L128 52 L104 74 L88 66 L66 70 L46 56 L26 40 Z"/>
+          <path d="M118 78 L150 72 L168 84 L160 108 L138 106 L124 92 Z"/>
+          <path d="M286 22 L330 12 L366 18 L372 34 L350 46 L318 48 L292 38 Z"/>
+          <path d="M296 52 L342 50 L366 62 L360 92 L336 104 L310 88 L292 68 Z"/>
+          <path d="M372 12 L470 6 L540 14 L566 34 L540 56 L480 62 L420 58 L384 40 Z"/>
+          <path d="M520 84 L566 80 L596 90 L588 102 L544 104 L522 94 Z"/>
+        </g>
+        <g font-family="Arial" font-size="7" fill="#4a4436">
+          <text x="52" y="34">N. AMERICA</text>
+          <text x="126" y="92">S. AMERICA</text>
+          <text x="300" y="16">EUROPE</text>
+          <text x="306" y="72">AFRICA</text>
+          <text x="436" y="26">ASIA</text>
+          <text x="536" y="80">OCEANIA</text>
+        </g>
+        <g fill="#c0392b" stroke="#fff" stroke-width="0.8">
+          <circle cx="352" cy="46" r="3.4"/><circle cx="392" cy="40" r="3.4"/><circle cx="410" cy="34" r="3.4"/>
+          <circle cx="452" cy="46" r="3.4"/><circle cx="300" cy="60" r="3.4"/><circle cx="512" cy="44" r="3.4"/>
+          <circle cx="96" cy="52" r="3.4"/><circle cx="330" cy="34" r="3.4"/><circle cx="262" cy="40" r="3.4"/>
+          <circle cx="396" cy="30" r="3.4"/><circle cx="142" cy="82" r="3.4"/><circle cx="186" cy="44" r="3.4"/>
+          <circle cx="566" cy="94" r="3.4"/>
+        </g>
+        <g font-family="Arial" font-size="6.5" font-weight="bold" fill="#7a1d12">
+          <text x="356" y="42">HORMUZ</text>
+          <text x="398" y="28">REKO DIQ</text>
+          <text x="414" y="46">FUJIAN</text>
+          <text x="286" y="72">BANJUL</text>
+          <text x="516" y="38">ABU DHABI</text>
+          <text x="60" y="64">FORT HOOD</text>
+          <text x="322" y="26">KYIV</text>
+          <text x="238" y="34">AZORES</text>
+          <text x="146" y="76">CARACAS</text>
+          <text x="190" y="38">NEW YORK</text>
+          <text x="540" y="104">SYDNEY</text>
+        </g>
+      </svg>
+      <div class="mapnote">Pins: Hormuz · Fujairah · Reko Diq · Banjul · Jerusalem · Fujian · Fort Hood · Kyiv · Azores · Abu Dhabi · Caracas · New York · Sydney/Tasmania. Schematic map, not to scale.</div>
+    </div>
+    <div class="tlbox">
+      <h3>TIMELINE — SUNDAY 6 DECEMBER (UTC)</h3>
+      <div class="t"><b>00:00</b> — Gambia marble count continues; official result due during the day.</div>
+      <div class="t"><b>04:56</b> — UKMTO: tanker hit by unknown projectile 18 nm east of Fujairah; fire out, crew safe.</div>
+      <div class="t"><b>13:00</b> — F1 Abu Dhabi Grand Prix starts (17:00 local); Hadjar on first pole.</div>
+      <div class="t"><b>EVENING</b> — Snooker UK Championship final, York: Trump v Wu Yize.</div>
+      <div class="t"><b>21:59</b> — Eisenkot's deadline to Israel's president (23:59 local).</div>
+    </div>
+  </div>
+
+  <div class="also">
+    <h3>ALSO ON — SUNDAY 6 DECEMBER 2026 <span>· 37 briefs, each sourced</span></h3>
+    <div class="cols">
+      <div class="col">
+        <div class="brief"><b class="n">9</b> <span class="rg">MIDEAST</span> US CENTCOM destroyed another Iranian sea drone trying to lay mines in the strait, the second such strike in a week. <span class="s">(CENTCOM)</span></div>
+        <div class="brief"><b class="n">10</b> <span class="rg">MIDEAST</span> Saudi-led coalition opens a "decisive military response" against the Houthis. <span class="s">(Al Jazeera)</span></div>
+        <div class="brief"><b class="n">11</b> <span class="rg">MIDEAST</span> Houthis hit a Saudi island port. <span class="s">(Al Jazeera)</span></div>
+        <div class="brief"><b class="n">12</b> <span class="rg">MIDEAST</span> Hezbollah backers keep protesting in Beirut; a grenade and gun attack wounded three Lebanese soldiers near the airport road on Friday. <span class="s">(Lebanese Army; AP)</span></div>
+        <div class="brief"><b class="n">13</b> <span class="rg">MIDEAST</span> Doha Forum: Iran's Araghchi says the Gulf needs "new collective security". <span class="s">(Al Jazeera)</span></div>
+        <div class="brief"><b class="n">14</b> <span class="rg">MIDEAST</span> CIA chief: Iran to lose oil revenue by year end. <span class="s">(Al Jazeera)</span></div>
+        <div class="brief"><b class="n">15</b> <span class="rg">MIDEAST</span> Pentagon puts a $58.3bn price tag on the munitions gap. <span class="s">(Straits Times)</span></div>
+        <div class="brief"><b class="n">16</b> <span class="rg">MIDEAST</span> F1 finale in Abu Dhabi: Isack Hadjar starts from his first pole; McLaren's Piastri 5th. Race 13:00 UTC. <span class="s">(AP; SPEEDWEEK)</span></div>
+        <div class="brief"><b class="n">17</b> <span class="rg">ASIA</span> US calls China's space-weapon test "brazen": a satellite fired at a missile in a test. <span class="s">(Japan Times)</span></div>
+        <div class="brief"><b class="n">18</b> <span class="rg">ASIA</span> India: seven states ratify the women's quota; 132nd Amendment links seat allocation to a quota. <span class="s">(Times of India; Indian Express)</span></div>
+        <div class="brief"><b class="n">19</b> <span class="rg">ASIA</span> Modi to Ottawa, trade deal "close"; Canada upbeat on an India pact. <span class="s">(Times of India; Mint)</span></div>
+        <div class="brief"><b class="n">20</b> <span class="rg">ASIA</span> India-UK: Sitharaman seeks a fix for the Scotch tariff. <span class="s">(Times of India)</span></div>
+        <div class="brief"><b class="n">21</b> <span class="rg">ASIA</span> Ladakh: 72% turnout in hill council vote. <span class="s">(Times of India)</span></div>
+      </div>
+      <div class="col">
+        <div class="brief"><b class="n">22</b> <span class="rg">ASIA</span> Singapore: Standard Chartered online banking down. <span class="s">(CNA)</span></div>
+        <div class="brief"><b class="n">23</b> <span class="rg">ASIA</span> Russia is building a second gas route to China as the EU bans Russian LNG; natural gas up 21.1% on the month. <span class="s">(Reuters)</span></div>
+        <div class="brief"><b class="n">24</b> <span class="rg">ASIA</span> Japan's stocks and yen stay under pressure at 160.7 yen per dollar. <span class="s">(Reuters)</span></div>
+        <div class="brief"><b class="n">25</b> <span class="rg">EUROPE</span> Britain's spy chief takes aim at Moscow. <span class="s">(The Times)</span></div>
+        <div class="brief"><b class="n">26</b> <span class="rg">EUROPE</span> Ukraine: EBRD chief says the anti-graft drive is showing progress. <span class="s">(Straits Times)</span></div>
+        <div class="brief"><b class="n">27</b> <span class="rg">EUROPE</span> Ukraine reportedly hit a chemical plant in Tver region; Russian attacks killed 12 in Ukraine; drones hit people near a Christmas tree in Zaporizhzhia, injuring five including two children. <span class="s">(Al Jazeera; AP)</span></div>
+        <div class="brief"><b class="n">28</b> <span class="rg">EUROPE</span> Floods sweep cars through Azores streets: torrential rain swamps Sao Miguel island; five people hurt. <span class="s">(Al Jazeera)</span></div>
+        <div class="brief"><b class="n">29</b> <span class="rg">EUROPE</span> Snooker: UK final in York, Trump v world champion Wu Yize. <span class="s">(BBC)</span></div>
+        <div class="brief"><b class="n">30</b> <span class="rg">AFRICA</span> Sudan: army vows to respect UN and aid sites after the Nyala strike. <span class="s">(Al Arabiya)</span></div>
+        <div class="brief"><b class="n">31</b> <span class="rg">AFRICA</span> Nigeria: 30+ killed in Plateau State, youth group says. <span class="s">(Straits Times)</span></div>
+        <div class="brief"><b class="n">32</b> <span class="rg">AMERICAS</span> Machado convoy attacked in Venezuela: Chavistas damage cars on her pilgrimage to a basilica; nobody hurt, she says. <span class="s">(Yahoo; RTL Today; Japan Times)</span></div>
+        <div class="brief"><b class="n">33</b> <span class="rg">AMERICAS</span> US South: rare Level 3 severe-storm risk for Sunday. <span class="s">(Fox 5)</span></div>
+        <div class="brief"><b class="n">34</b> <span class="rg">AMERICAS</span> US football: No. 1 Georgia beats No. 3 Texas for the SEC title. <span class="s">(NYT)</span></div>
+      </div>
+      <div class="col">
+        <div class="brief"><b class="n">35</b> <span class="rg">OCEANIA</span> Australia bakes above 40C; Tasmania back-burns a bushfire before severe winds. <span class="s">(Al Jazeera)</span></div>
+        <div class="brief"><b class="n">36</b> <span class="rg">TECH</span> AI models found encryption flaws: OpenAI and Anthropic say unreleased models found them and told the NSA; eight tech firms urge new standards "as soon as possible". <span class="s">(Yahoo; NSA/CISA)</span></div>
+        <div class="brief"><b class="n">37</b> <span class="rg">TECH</span> Zcash developers say a quantum-resistant transaction upgrade is targeted for the coming weeks. <span class="s">(Zcash)</span></div>
+        <div class="brief"><b class="n">38</b> <span class="rg">TECH</span> Nvidia CEO Jensen Huang testifies before the US Senate today on China ties and chip exports. <span class="s">(Reuters)</span></div>
+        <div class="brief"><b class="n">39</b> <span class="rg">MARKETS</span> Markets fell as AI security fears and the Iran war weighed: S&amp;P 500 -1.47%, Nikkei -2.7%; Brent crude eased 1.41% to $91.63. <span class="s">(AP)</span></div>
+        <div class="brief"><b class="n">40</b> <span class="rg">MARKETS</span> Bitcoin down 31.5% over the month on encryption worries. <span class="s">(CoinGlass)</span></div>
+        <div class="brief"><b class="n">41</b> <span class="rg">WORLD</span> UN arms forum urges human control of AI weapons. <span class="s">(Straits Times)</span></div>
+        <div class="brief"><b class="n">42</b> <span class="rg">WORLD</span> Deep-sea worm from Antarctica gets Dolly Parton's name. <span class="s">(Journal of Occurrences)</span></div>
+        <div class="brief"><b class="n">43</b> <span class="rg">AMERICAS</span> G20 summit set for Miami, 14-15 December. <span class="s">(VRK News)</span></div>
+        <div class="brief"><b class="n">44</b> <span class="rg">MIDEAST</span> Iran faces winter blackouts. <span class="s">(OneTurn)</span></div>
+        <div class="brief"><b class="n">45</b> <span class="rg">MIDEAST</span> UKMTO: tanker hit by unknown projectile 18 nautical miles east of Fujairah at 04:56 GMT Saturday; fire out, crew safe. <span class="s">(UKMTO)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <h4>DATE CHECK — DELIBERATELY EXCLUDED: THESE STORIES ARE NOT FROM 6 DECEMBER 2026</h4>
+    <p>Kyiv shopping-centre strike, 3 December (4 killed) · Sarov nuclear-centre blast, 3 December, deaths confirmed 4 December · Fake Macron-Burnham transcript row, 4 December · Trump tariff plan, 25 November · Tesla/SpaceX merger talk, 24 November · Uganda Ebola trial, 27 November. Every story above is from Sunday 6 December 2026 (UTC) or from the overnight cycle reported that day.</p>
+    <div class="end">THE DAY IN ONE PICTURE — Sunday 6 December 2026 — 46 sourced stories, 9 regions — Compiled 6 December 2026, morning UTC</div>
+  </div>
+
+</div>
+</body>
+</html>
